@@ -1,0 +1,14 @@
+{
+  "name": "Postnobill",
+  "short_name": "Postnobill",
+  "description": "Everything you share. One simple link.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B1240",
+  "theme_color": "#0B1240",
+  "icons": [
+    { "src": "/brand/app-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

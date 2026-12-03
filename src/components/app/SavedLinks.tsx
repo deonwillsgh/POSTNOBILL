@@ -1,0 +1,14 @@
+import { useEffect, useState } from 'react';
+import { Bookmark, ExternalLink, Search } from 'lucide-react';
+import { useEditorCtx } from '@/components/editor/EditorContext';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { iconForUrl } from '@/lib/platforms';
+import { hostOf } from '@/lib/url';
+export function SavedLinks({ savedOnly=false }: {savedOnly?:boolean}) {
+ const {ed}=useEditorCtx(); const [query,setQuery]=useState(''); const [saved,setSaved]=useState<string[]>([]); const [hydrated,setHydrated]=useState(false); const key=`pnb-saved-${ed.profile?.id}`;
+ useEffect(()=>{try{const value:unknown=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(value))setSaved(value.filter((x):x is string=>typeof x==='string'));}catch{/* ignore unavailable storage */}setHydrated(true);},[key]);
+ function toggle(id:string){const next=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];setSaved(next);try{localStorage.setItem(key,JSON.stringify(next));}catch{/* usable for this session */}}
+ const links=ed.links.filter(l=>l.kind==='link'&&(!savedOnly||saved.includes(l.id))&&`${l.title} ${l.url||''}`.toLowerCase().includes(query.toLowerCase()));
+ return <div className="space-y-6"><h1 className="text-3xl font-bold">{savedOnly?'Saved':'Search'}</h1><div className="auth-field"><Search aria-hidden="true"/><Input aria-label="Search your links" placeholder="Search your links…" value={query} onChange={e=>setQuery(e.target.value)}/></div><ul className="space-y-3">{links.map(l=>{const Icon=iconForUrl(l.url);return <li key={l.id} className="flex items-center gap-3 rounded-lg border bg-card p-4"><Icon className="h-5 w-5 shrink-0 text-lavender-ink"/><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{l.title}</p><p className="truncate text-xs text-muted-foreground">{l.url?hostOf(l.url):''}</p></div><Button variant="ghost" size="icon-sm" aria-label={`${saved.includes(l.id)?'Unsave':'Save'} ${l.title}`} aria-pressed={saved.includes(l.id)} disabled={!hydrated} onClick={()=>toggle(l.id)} className={saved.includes(l.id)?'text-secondary-ink':''}><Bookmark className={saved.includes(l.id)?'fill-current':''}/></Button>{l.url&&<Button asChild variant="ghost" size="icon-sm"><a href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${l.title}`}><ExternalLink/></a></Button>}</li>})}</ul>{links.length===0&&<div className="border-t py-12 text-center"><Bookmark className="mx-auto mb-4 text-lavender-ink"/><h2 className="text-lg font-semibold">{savedOnly?'No saved links yet':query?'No matching links':'No links yet'}</h2><p className="mt-2 text-sm text-muted-foreground">{savedOnly?'Your bookmarked links will appear here.':query?'Try another title or address.':'Add your first link to get started.'}</p></div>}</div>;
+}

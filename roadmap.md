@@ -1,0 +1,17 @@
+- [x] Redesign welcome walkthrough and authentication to match the supplied screens.
+- [x] Add a real dashboard, neon workspace navigation and QR sharing entry.
+- [x] Use Home, Search, Create, Inbox and Saved navigation with working search and device-local saved links; Inbox shows genuine page updates.
+- [x] Apply the visual system throughout setup, links, customisation and analytics.
+- [x] Verify mobile, desktop and signed-in workflows; run tests and save changes.
+- [x] Add the stacked logo variation and use it on the welcome splash only.
+- [x] Address thread bc589f88-8961-4ce6-8399-4eca93056057: icon-and-name logo on welcome screens and visible logos across screen sizes.
+- [x] Match the supplied mockups: horizontal icon-and-name header logos, stacked splash logo, and check visibility on phones and desktop.
+- [x] Use the official social brand marks everywhere; the welcome screen's music-note tile now shows the X logo.
+- [x] Fix username claiming, which broke when the blocked-name list went private: the check now runs with server privileges.
+- [x] Match the supplied welcome reference with full-colour social logos on white rounded tiles.
+- [x] Welcome marks: drop the white backing, scatter them randomly around the phone, keep the screen fitting without scrolling.
+- [x] Add the WhatsApp and Telegram badges to the welcome marks.
+- [x] Use the supplied portrait as the welcome mockups' profile picture.
+- [x] Keep that picture visible on every welcome screen: analytics shows the trend chart, and the style card no longer covers the phone.
+- [x] SEO: sitemap + robots Sitemap line
+- [x] Review fixes: avatar XSS, phone nav, plan_of, page weight, headline, 404s, teal contrast, social URL check, housekeeping

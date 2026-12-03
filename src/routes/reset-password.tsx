@@ -1,0 +1,15 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { LogoFull as LogoStack } from '@/components/brand/Logo';
+import { BrandWaves } from '@/components/app/NeonArt';
+export const Route = createFileRoute('/reset-password')({ staticData: { sitemap: false }, head:()=>({meta:[{title:'Reset password · Postnobill'},{name:'description',content:'Securely reset your Postnobill account password.'},{property:'og:title',content:'Reset password · Postnobill'},{property:'og:description',content:'Get back to your Postnobill workspace.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'},{name:'robots',content:'noindex'}]}), component:ResetPassword });
+function ResetPassword(){
+  const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [recovery,setRecovery]=useState(false); const [busy,setBusy]=useState(false); const [message,setMessage]=useState(''); const [error,setError]=useState('');
+  useEffect(()=>{ const {data}=supabase.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')setRecovery(true)}); if(window.location.hash.includes('type=recovery'))setRecovery(true); return ()=>data.subscription.unsubscribe(); },[]);
+  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError('');const result=recovery ? await supabase.auth.updateUser({password}) : await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/reset-password`});setBusy(false);if(result.error)setError(result.error.message);else setMessage(recovery?'Your password is updated. You can log in now.':'Check your email for a password reset link.');}
+  return <div className="neon-screen auth-screen"><BrandWaves/><header className="auth-header"><Link to="/login">← Back</Link><LogoStack variant="dark" className="auth-logo"/><span/></header><main className="auth-content"><h1 className="auth-title">{recovery?'Choose a new password':'Forgot your password?'}</h1><p className="auth-subtitle">Let’s get you back to your page.</p>{message ? <p role="status" className="py-8">{message}</p> : <form onSubmit={submit} className="space-y-5"><Label htmlFor="reset-input">{recovery?'New password':'Email address'}</Label><Input id="reset-input" type={recovery?'password':'email'} autoComplete={recovery?'new-password':'email'} minLength={recovery?8:undefined} required value={recovery?password:email} onChange={e=>recovery?setPassword(e.target.value):setEmail(e.target.value)}/>{error&&<p role="alert" className="text-destructive">{error}</p>}<Button variant="accent" size="lg" type="submit" className="w-full" disabled={busy}>{busy?'Please wait…':recovery?'Save password':'Send reset link'}</Button></form>}<Button asChild variant="link" className="mt-5"><Link to="/login">Back to Log In</Link></Button></main></div>;
+}
